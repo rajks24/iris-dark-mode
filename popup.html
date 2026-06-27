@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iris Quick Control</title>
+  <link rel="stylesheet" href="popup.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <!-- Header with Settings Gear -->
+    <header>
+      <div class="logo">
+        <svg class="logo-icon" viewBox="0 0 24 24" width="20" height="20">
+          <path d="M12 3a9 9 0 1 0 9 9 9.75 9.75 0 0 0-.67-3.4 6.75 6.75 0 0 1-8.2-8.2C12.09 3.12 12 3 12 3z" fill="url(#moon-grad)"/>
+          <defs>
+            <linearGradient id="moon-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFD700" />
+              <stop offset="100%" stop-color="#FFA500" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="logo-text">Iris</span>
+      </div>
+      <button id="open-settings-btn" class="settings-btn" title="Open Detailed Settings">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <main>
+      <!-- Centralized Giant Toggle Button -->
+      <div class="toggle-section">
+        <button id="giant-toggle-btn" class="giant-toggle">
+          <div class="glow-ring"></div>
+          <svg class="toggle-moon-icon" viewBox="0 0 24 24" width="36" height="36">
+            <path d="M12 3a9 9 0 1 0 9 9 9.75 9.75 0 0 0-.67-3.4 6.75 6.75 0 0 1-8.2-8.2C12.09 3.12 12 3 12 3z" fill="currentColor"/>
+          </svg>
+          <span id="toggle-status-text">Enabled</span>
+        </button>
+      </div>
+
+      <!-- Domain exclusion context card -->
+      <div class="card current-site-card">
+        <div class="site-info">
+          <span class="site-icon">🌐</span>
+          <span id="current-domain">Detecting site...</span>
+        </div>
+        <button id="toggle-exclude-btn" class="btn btn-secondary">Exclude</button>
+      </div>
+
+      <!-- Filter Customization Card -->
+      <div class="card settings-card">
+        <div class="slider-group">
+          <div class="slider-info">
+            <span>🔆 Brightness</span>
+            <span id="brightness-val" class="badge">100%</span>
+          </div>
+          <input type="range" id="brightness" min="50" max="150" value="100" class="custom-range">
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-info">
+            <span>🌗 Contrast</span>
+            <span id="contrast-val" class="badge">100%</span>
+          </div>
+          <input type="range" id="contrast" min="50" max="150" value="100" class="custom-range">
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-info">
+            <span>🍂 Sepia / Warmth</span>
+            <span id="sepia-val" class="badge">0%</span>
+          </div>
+          <input type="range" id="sepia" min="0" max="100" value="0" class="custom-range">
+        </div>
+
+        <button id="reset-filters-btn" class="btn btn-secondary reset-btn" title="Reset filters to default (100% / 100% / 0%)">Reset Defaults</button>
+      </div>
+    </main>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

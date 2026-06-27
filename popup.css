@@ -1,0 +1,276 @@
+/* Design variables */
+:root {
+  --font-family: 'Inter', sans-serif;
+  --bg-primary: #07080d;
+  --text-primary: #f3f4f6;
+  --text-secondary: #9ca3af;
+  --accent-color: #6366f1;
+  --accent-glow: rgba(99, 102, 241, 0.4);
+  --gold-color: #ffd700;
+  --gold-glow: rgba(255, 215, 0, 0.4);
+  --danger-color: #ef4444;
+}
+
+/* Base resets */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background: radial-gradient(circle at top right, #1a1a2e, var(--bg-primary) 85%);
+  color: var(--text-primary);
+  width: 300px;
+  overflow: hidden;
+  padding: 12px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Header Section */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.logo-icon {
+  filter: drop-shadow(0 0 4px var(--gold-glow));
+}
+
+.logo-text {
+  font-size: 15px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #ffffff 40%, #c7d2fe 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.3px;
+}
+
+/* Gear button */
+.settings-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+}
+
+.settings-btn:hover {
+  color: white;
+  background: rgba(255, 255, 255, 0.07);
+  transform: rotate(45deg);
+}
+
+/* Main Layout content */
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Giant circular toggle button */
+.toggle-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 0 6px 0;
+}
+
+.giant-toggle {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.giant-toggle:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.04);
+  transform: scale(1.03);
+}
+
+.giant-toggle.active {
+  background: rgba(99, 102, 241, 0.08);
+  border-color: var(--accent-color);
+  color: var(--gold-color);
+  box-shadow: 0 0 20px var(--accent-glow), inset 0 0 10px rgba(99, 102, 241, 0.15);
+}
+
+.giant-toggle.active .toggle-moon-icon {
+  filter: drop-shadow(0 0 6px var(--gold-glow));
+}
+
+.toggle-moon-icon {
+  transition: transform 0.3s ease, filter 0.3s;
+}
+
+.giant-toggle:active .toggle-moon-icon {
+  transform: scale(0.9);
+}
+
+#toggle-status-text {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  opacity: 0.8;
+}
+
+/* Site Card layout */
+.card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  padding: 10px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  max-width: 60%;
+  overflow: hidden;
+}
+
+#current-domain {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Compact Buttons */
+.btn {
+  font-family: var(--font-family);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.btn-secondary {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.btn-secondary.excluded {
+  background-color: rgba(239, 68, 68, 0.1);
+  color: var(--danger-color);
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+.btn-secondary.excluded:hover {
+  background-color: rgba(239, 68, 68, 0.15);
+}
+
+/* Card specific to settings */
+.settings-card {
+  flex-direction: column;
+  gap: 12px;
+  align-items: stretch;
+}
+
+/* Sliders Styling */
+.slider-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.slider-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.badge {
+  background-color: rgba(255, 255, 255, 0.07);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 9px;
+  font-family: monospace;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.custom-range {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  outline: none;
+}
+
+.custom-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent-color);
+  cursor: pointer;
+  box-shadow: 0 0 6px var(--accent-glow);
+  transition: transform 0.15s, background-color 0.15s;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.custom-range::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  background: #7779f3;
+  box-shadow: 0 0 8px var(--accent-color);
+}
+
+.reset-btn {
+  font-size: 9px;
+  padding: 6px 12px;
+  width: 100%;
+  text-align: center;
+  margin-top: 4px;
+}

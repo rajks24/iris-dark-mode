@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iris Dark Mode - Settings</title>
+  <link rel="stylesheet" href="options.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="settings-container">
+    <!-- Header Logo / Title -->
+    <header class="settings-header">
+      <div class="logo">
+        <svg class="logo-icon" viewBox="0 0 24 24" width="32" height="32">
+          <path d="M12 3a9 9 0 1 0 9 9 9.75 9.75 0 0 0-.67-3.4 6.75 6.75 0 0 1-8.2-8.2C12.09 3.12 12 3 12 3z" fill="url(#moon-grad)"/>
+          <defs>
+            <linearGradient id="moon-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFD700" />
+              <stop offset="100%" stop-color="#FFA500" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="logo-text">Iris Dark Mode</span>
+      </div>
+      <div class="header-toggle">
+        <span class="status-label">Global Activation</span>
+        <label class="switch">
+          <input type="checkbox" id="global-toggle">
+          <span class="slider-round"></span>
+        </label>
+      </div>
+    </header>
+
+    <main class="settings-grid">
+      <!-- Left Column: Theming & Sliders -->
+      <section class="settings-column">
+        <!-- Theming Mode -->
+        <div class="card">
+          <h2 class="card-title">Theme Selection</h2>
+          <div class="segmented-control">
+            <input type="radio" name="mode" id="mode-auto" value="auto">
+            <label for="mode-auto" class="segment-label">Auto Detect</label>
+            
+            <input type="radio" name="mode" id="mode-enabled" value="enabled">
+            <label for="mode-enabled" class="segment-label">Force On</label>
+            
+            <input type="radio" name="mode" id="mode-disabled" value="disabled">
+            <label for="mode-disabled" class="segment-label">Force Off</label>
+          </div>
+          <p class="card-description">
+            <strong>Auto Detect</strong> preserves pages that natively support dark mode. 
+            <strong>Force On</strong> applies the dark mode filter everywhere.
+          </p>
+        </div>
+
+        <!-- Toolbar Icon Click Behavior Card -->
+        <div class="card">
+          <h2 class="card-title">Toolbar Icon Click Behavior</h2>
+          <div class="segmented-control">
+            <input type="radio" name="clickBehavior" id="click-behavior-popup" value="popup">
+            <label for="click-behavior-popup" class="segment-label">Open Popup Controls</label>
+            
+            <input type="radio" name="clickBehavior" id="click-behavior-toggle" value="toggle">
+            <label for="click-behavior-toggle" class="segment-label">Toggle Instantly</label>
+          </div>
+          <p class="card-description">
+            <strong>Open Popup Controls</strong> displays a quick control panel with a giant toggle. 
+            <strong>Toggle Instantly</strong> switches dark mode on/off instantly when left-clicked (right-click the toolbar icon to return to this settings tab).
+          </p>
+        </div>
+
+        <!-- Adjustments Card -->
+        <div class="card">
+          <h2 class="card-title">Filter Customization</h2>
+          
+          <div class="slider-group">
+            <div class="slider-info">
+              <span>🔆 Brightness</span>
+              <span id="brightness-val" class="badge">100%</span>
+            </div>
+            <input type="range" id="brightness" min="50" max="150" value="100" class="custom-range">
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-info">
+              <span>🌗 Contrast</span>
+              <span id="contrast-val" class="badge">100%</span>
+            </div>
+            <input type="range" id="contrast" min="50" max="150" value="100" class="custom-range">
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-info">
+              <span>🍂 Sepia / Grayscale Warmth</span>
+              <span id="sepia-val" class="badge">0%</span>
+            </div>
+            <input type="range" id="sepia" min="0" max="100" value="0" class="custom-range">
+          </div>
+
+          <button id="reset-filters-btn" class="btn btn-secondary reset-btn" title="Reset filters to default (100% / 100% / 0%)">Reset Defaults</button>
+        </div>
+      </section>
+
+      <!-- Right Column: Exclusions management -->
+      <section class="settings-column">
+        <div class="card exclusions-card">
+          <h2 class="card-title">Excluded Websites</h2>
+          <p class="card-description">
+            Enter hostnames (e.g., <code>example.com</code>) to whitelist them from dark mode.
+          </p>
+          
+          <!-- Add Exclusion Form -->
+          <div class="add-exclusion-form">
+            <input type="text" id="new-exclusion-input" placeholder="e.g., wikipedia.org" class="form-input">
+            <button id="add-exclusion-btn" class="btn btn-primary">Add Site</button>
+          </div>
+          
+          <!-- Exclusions List Container -->
+          <div class="exclusions-list-container">
+            <ul id="exclusions-list" class="exclusions-list">
+              <!-- Dynamically populated -->
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>
