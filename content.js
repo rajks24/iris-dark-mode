@@ -25,20 +25,25 @@
   }
 
   // Immediate Check & Setup
-  const settings = await getSettings();
-  if (!settings.enabled || isSiteExcluded(settings.excludedSites) || settings.mode === 'disabled') {
-    return;
+  async function init() {
+    const settings = await getSettings();
+    if (!settings.enabled || isSiteExcluded(settings.excludedSites) || settings.mode === 'disabled') {
+      return;
+    }
+
+    // Inject dark mode immediately to prevent FOUC
+    applyDarkModeStyle(settings);
+
+    // Monitor DOM lifecycle to run detection and dynamic re-inversion
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => initializePage(settings));
+    } else {
+      initializePage(settings);
+    }
   }
 
-  // Inject dark mode immediately to prevent FOUC
-  applyDarkModeStyle(settings);
-
-  // Monitor DOM lifecycle to run detection and dynamic re-inversion
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => initializePage(settings));
-  } else {
-    initializePage(settings);
-  }
+  // Run initial state setup
+  init();
 
   function initializePage(settings) {
     checkAndAdjustTheme(settings);
